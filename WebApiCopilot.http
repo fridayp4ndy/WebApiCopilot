@@ -1,0 +1,118 @@
+@WebApiCopilot_HostAddress = http://localhost:5125
+@ValidToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9eyJzdWIiOiIxMjM0NTY3ODkwIn0
+@InvalidToken = invalid-short-token
+
+### ========== TOKEN VALIDATION TESTS ==========
+
+### Test 1: GET /users WITHOUT token (should return 401 Unauthorized)
+GET {{WebApiCopilot_HostAddress}}/users
+Accept: application/json
+
+###
+
+### Test 2: GET /users WITH invalid token (should return 401 Unauthorized)
+GET {{WebApiCopilot_HostAddress}}/users
+Accept: application/json
+Authorization: Bearer {{InvalidToken}}
+
+###
+
+### Test 3: GET /users WITH valid token (should return 200 OK)
+GET {{WebApiCopilot_HostAddress}}/users
+Accept: application/json
+Authorization: Bearer {{ValidToken}}
+
+###
+
+### ========== CRUD OPERATIONS WITH VALID TOKEN ==========
+
+### Test 4: GET user by ID WITH valid token (should return 200 or 404)
+GET {{WebApiCopilot_HostAddress}}/users/00000000-0000-0000-0000-000000000001
+Accept: application/json
+Authorization: Bearer {{ValidToken}}
+
+###
+
+### Test 5: POST /users - Create new user WITH valid token
+POST {{WebApiCopilot_HostAddress}}/users
+Content-Type: application/json
+Authorization: Bearer {{ValidToken}}
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "john.doe@techhive.local",
+  "role": "Developer"
+}
+
+###
+
+### Test 6: POST /users - Invalid email format (should return 400)
+POST {{WebApiCopilot_HostAddress}}/users
+Content-Type: application/json
+Authorization: Bearer {{ValidToken}}
+
+{
+  "firstName": "Jane",
+  "lastName": "Smith",
+  "email": "invalid-email",
+  "role": "HR"
+}
+
+###
+
+### Test 7: POST /users - Invalid role (should return 400)
+POST {{WebApiCopilot_HostAddress}}/users
+Content-Type: application/json
+Authorization: Bearer {{ValidToken}}
+
+{
+  "firstName": "Bob",
+  "lastName": "Wilson",
+  "email": "bob.wilson@techhive.local",
+  "role": "InvalidRole"
+}
+
+###
+
+### Test 8: PUT /users/{id} - Update user WITH valid token
+PUT {{WebApiCopilot_HostAddress}}/users/00000000-0000-0000-0000-000000000002
+Content-Type: application/json
+Authorization: Bearer {{ValidToken}}
+
+{
+  "firstName": "Updated",
+  "lastName": "Name",
+  "email": "updated@techhive.local",
+  "role": "Manager"
+}
+
+###
+
+### Test 9: PUT /users/{id} - Without token (should return 401)
+PUT {{WebApiCopilot_HostAddress}}/users/00000000-0000-0000-0000-000000000002
+Content-Type: application/json
+
+{
+  "firstName": "NoToken",
+  "lastName": "User"
+}
+
+###
+
+### Test 10: DELETE /users/{id} WITH valid token
+DELETE {{WebApiCopilot_HostAddress}}/users/00000000-0000-0000-0000-000000000003
+Authorization: Bearer {{ValidToken}}
+
+###
+
+### Test 11: DELETE /users/{id} - Without token (should return 401)
+DELETE {{WebApiCopilot_HostAddress}}/users/00000000-0000-0000-0000-000000000003
+
+###
+
+### Test 12: Swagger UI (no token required)
+GET {{WebApiCopilot_HostAddress}}/swagger
+
+###
+
